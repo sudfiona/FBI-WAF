@@ -1,0 +1,38 @@
+﻿# Runtime, credentials, and vault keys (NEVER commit)
+config.json
+master.key
+*.key
+*.pem
+*.crt
+vault/
+data/
+logs/
+qa/.env.local
+
+# Official website source (maintained privately outside this repo)
+website/
+
+# Build & release binaries (publish via GitHub Releases instead)
+_build/
+build/
+dist/
+work/
+*.exe
+*.tgz
+*.zip
+*.tar.gz
+*.mp4
+*.log
+*.dmp
+core.*
+
+# Local IDE, agent, and dev scratch artifacts
+.agents/
+.workbuddy/
+.vscode/
+.idea/
+*.miora
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

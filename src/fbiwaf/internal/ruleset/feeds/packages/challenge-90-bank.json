@@ -1,0 +1,22 @@
+{
+  "kind": "challenge",
+  "version": "2026.12.14-1",
+  "description": "人机验证题库样例。银行/政务类站点常要求作答式验证而不是纯 JS 令牌，这里给 10 题（数学 5、语义 3、图形计数 2），含答案与难度（1 最易，5 最难）。",
+  "defaultTtlSeconds": 300,
+  "questions": [
+    {"id": "q01", "type": "math", "question": "7 + 8 = ?", "answer": "15", "difficulty": 1, "expiresInSeconds": 300},
+    {"id": "q02", "type": "math", "question": "23 - 9 = ?", "answer": "14", "difficulty": 1, "expiresInSeconds": 300},
+    {"id": "q03", "type": "math", "question": "6 × 7 = ?", "answer": "42", "difficulty": 1, "expiresInSeconds": 300},
+    {"id": "q04", "type": "math", "question": "144 ÷ 12 = ?", "answer": "12", "difficulty": 2, "expiresInSeconds": 300},
+    {"id": "q05", "type": "math", "question": "(9 + 3) × 2 - 5 = ?", "answer": "19", "difficulty": 3, "expiresInSeconds": 300},
+    {"id": "q06", "type": "text", "question": "把「安全防护」四个字倒序写出来", "answer": "护防全安", "difficulty": 2, "expiresInSeconds": 300},
+    {"id": "q07", "type": "text", "question": "「防火墙」的拼音首字母是（大写，无空格）", "answer": "FHQ", "difficulty": 3, "expiresInSeconds": 300},
+    {"id": "q08", "type": "text", "question": "2 月 29 日每几年出现一次的「年」数（只填阿拉伯数字，例：4）", "answer": "4", "difficulty": 2, "expiresInSeconds": 300},
+    {"id": "q09", "type": "count", "question": "图中共有几个三角形？（本题为样例占位，实际题库由图片资源提供）", "answer": "5", "difficulty": 4, "expiresInSeconds": 300},
+    {"id": "q10", "type": "count", "question": "九宫格中去掉中心与两个对角后，剩余几格？", "answer": "6", "difficulty": 3, "expiresInSeconds": 300}
+  ],
+  "samples": {
+    "positive": {"questionId": "q01", "answer": "15", "expect": "pass"},
+    "negative": {"questionId": "q01", "answer": "51", "expect": "deny"}
+  }
+}

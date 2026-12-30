@@ -1,0 +1,37 @@
+﻿JDK 17.0.12 root=C:\Users\10300\AppData\Local\Temp\fbiwaf-java-isolation-3393275328198861304
+PASS capacity failure preserves JDBC execution and return
+PASS capacity failure preserves deserialize execution
+PASS capacity failure preserves actual file write
+PASS JDBC business exception identity preserved
+PASS deserialize business exception identity preserved
+PASS business Error identity preserved
+PASS file business IOException preserved
+PASS spool capacity does not evict pending event
+PASS invalid or oversized observation preserves business execution
+PASS fixture produces actual filesystem AccessDeniedException
+PASS real spool I/O failure preserves business call
+PASS real spool I/O failure preserves file write
+PASS same-directory concurrent writer rejected
+PASS persist never deletes foreign temporary files
+PASS successful atomic publish leaves only foreign temp
+PASS close releases exclusive directory lock
+PASS spool byte cap preserves file business operation
+PASS all JSON controls escaped in hook and path
+PASS JSON control and surrogate escape coverage
+PASS business hook performs no relay network request
+PASS relay failure retains entire queue and stops retry batch
+PASS bad ACK retains queue: nested
+PASS bad ACK retains queue: quoted
+PASS bad ACK retains queue: wrong-id
+PASS bad ACK retains queue: string-true
+PASS bad ACK retains queue: duplicate
+PASS bad ACK retains queue: trailing
+PASS bad ACK retains queue: invalid
+PASS bad ACK retains queue: large
+PASS flush event budget bounds successful retry batch
+PASS slow trickle response obeys deadline; elapsed_ms=373
+PASS exact ACK allows explicit retry to drain queue
+PASS directory scan budget bounds queue traversal
+PASS scan-budget remainder drains within bounded fixture retries
+PASS oversized spool file retained without reading or sending
+RESULT checks=35 failed=0

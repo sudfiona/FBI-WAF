@@ -1,0 +1,6 @@
+{"name":"pos-header-sqli","desc":"授权头 X-Client-Id 携带 union select","method":"GET","path":"/api/item?id=1","headers":{"X-Client-Id":"1 union select null,version()--"},"expect":"deny","expect_rule":"900101"}
+{"name":"pos-cookie-xss","desc":"Cookie 值携带 svg onload","method":"GET","path":"/api/profile","headers":{"Cookie":"theme=<svg/onload=alert(1)>"},"expect":"deny","expect_rule":"900102"}
+{"name":"pos-ua-rce","desc":"User-Agent 携带 /bin/sh -c","method":"GET","path":"/","headers":{"User-Agent":"Mozilla/5.0 (X11; Linux) /bin/sh -c 'id'"},"expect":"deny","expect_rule":"900103"}
+{"name":"neg-search","desc":"正常站内搜索","method":"GET","path":"/search?q=iPhone%2015%20Pro&page=2","headers":{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"},"expect":"pass"}
+{"name":"neg-login-form","desc":"正常登录表单提交","method":"POST","path":"/api/login","ctype":"application/x-www-form-urlencoded","body":"username=alice&password=CorrectHorse1%21","headers":{"User-Agent":"Mozilla/5.0"},"expect":"pass"}
+{"name":"neg-json-order","desc":"正常下单 JSON","method":"POST","path":"/api/order","ctype":"application/json","body":"{\"orderId\":\"202612140001\",\"amount\":199.00,\"note\":\"加急\"}","headers":{"User-Agent":"Mozilla/5.0"},"expect":"pass"}

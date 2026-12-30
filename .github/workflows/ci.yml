@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  go-test-and-build:
+    name: Go Vet, Race Tests & Multi-Arch Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/fbiwaf/go.mod
+          cache-dependency-path: src/fbiwaf/go.sum
+
+      - name: Go Vet
+        working-directory: src/fbiwaf
+        run: go vet ./...
+
+      - name: Race Detector (Core Security Packages)
+        working-directory: src/fbiwaf
+        run: |
+          go test -race \
+            ./internal/apishield/... \
+            ./internal/bot/... \
+            ./internal/cc/... \
+            ./internal/pwcrypto/... \
+            ./internal/dynamic/... \
+            ./internal/analytics/... \
+            ./internal/admin/... \
+            ./internal/site/...
+
+      - name: Full Test Suite
+        working-directory: src/fbiwaf
+        run: go test ./...
+
+      - name: Cross-Compile Linux amd64 & arm64
+        working-directory: src/fbiwaf
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o /tmp/fbiwaf-amd64 ./cmd/fbiwaf
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o /tmp/fbiwaf-arm64 ./cmd/fbiwaf
+
+  frontend-and-scripts-audit:
+    name: Console JS & Deploy Scripts Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Console JS Syntax & Zero Unsafe XSS Sinks
+        run: |
+          for f in src/fbiwaf/internal/admin/console/*.js; do
+            node --check "$f"
+          done
+          if grep -En "innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function" src/fbiwaf/internal/admin/console/*.js; then
+            echo "Unsafe DOM/eval sink found in console JS!"
+            exit 1
+          fi
+
+      - name: Deploy Shell Script Syntax & LF Verification
+        run: |
+          for f in deploy/*.sh deploy/linux-package/*.sh; do
+            bash -n "$f"
+            if file "$f" | grep -q CRLF; then
+              echo "CRLF detected in $f"
+              exit 1
+            fi
+          done

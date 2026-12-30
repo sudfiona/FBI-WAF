@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261217120757
+用户名: SUDFIONA\10300
+RunAs 用户: SUDFIONA\10300
+配置名称: 
+计算机: SUDFIONA (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); & .\probes\java\run-isolation.ps1 -JdkHome 'D:\DevTools\jdk\jdk-17.0.12+7'
+进程 ID: 25380
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+
+
+JDK 17.0.12 root=C:\Users\10300\AppData\Local\Temp\fbiwaf-java-isolation-3393275328198861304
+PASS capacity failure preserves JDBC execution and return
+PASS capacity failure preserves deserialize execution
+PASS capacity failure preserves actual file write
+PASS JDBC business exception identity preserved
+PASS deserialize business exception identity preserved
+PASS business Error identity preserved
+PASS file business IOException preserved
+PASS spool capacity does not evict pending event
+PASS invalid or oversized observation preserves business execution
+PASS fixture produces actual filesystem AccessDeniedException
+PASS real spool I/O failure preserves business call
+PASS real spool I/O failure preserves file write
+PASS same-directory concurrent writer rejected
+PASS persist never deletes foreign temporary files
+PASS successful atomic publish leaves only foreign temp
+PASS close releases exclusive directory lock
+PASS spool byte cap preserves file business operation
+PASS all JSON controls escaped in hook and path
+PASS JSON control and surrogate escape coverage
+PASS business hook performs no relay network request
+PASS relay failure retains entire queue and stops retry batch
+PASS bad ACK retains queue: nested
+PASS bad ACK retains queue: quoted
+PASS bad ACK retains queue: wrong-id
+PASS bad ACK retains queue: string-true
+PASS bad ACK retains queue: duplicate
+PASS bad ACK retains queue: trailing
+PASS bad ACK retains queue: invalid
+PASS bad ACK retains queue: large
+PASS flush event budget bounds successful retry batch
+PASS slow trickle response obeys deadline; elapsed_ms=373
+PASS exact ACK allows explicit retry to drain queue
+PASS directory scan budget bounds queue traversal
+PASS scan-budget remainder drains within bounded fixture retries
+PASS oversized spool file retained without reading or sending
+RESULT checks=35 failed=0
+PASS independent PowerShell JSON parser: U+0000..U+001F and supplementary Unicode roundtrip
+
+
+Algorithm : SHA256
+Hash      : 48E1F60EB0DEC62693DD535D8B5BC556EF2D20CF5359713AB4C11E1CFC4A0DB0
+Path      : D:\工作区\FBI-WAF\probes\java\FbiwafProbe.java
+
+Algorithm : SHA256
+Hash      : 2DA8DB87F1A5EDB437F1767D1BD68737D88A9D4A3999B7433965F71844BAC585
+Path      : D:\工作区\FBI-WAF\probes\java\IsolationTest.java
+
+Algorithm : SHA256
+Hash      : 837B2832C6687DED655BA0D9CCFCA9B232BDFF3675D55D980A2B14D7BD355379
+Path      : D:\工作区\FBI-WAF\probes\java\build-isolation\fbiwaf-probe.jar
+
+
+
+RESULT Java fixture and independent JSON validation passed
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261217120804
+**********************

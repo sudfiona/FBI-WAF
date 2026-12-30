@@ -1,0 +1,21 @@
+{
+  "kind": "blacklist",
+  "version": "2026.12.14-1",
+  "description": "IP / URL 黑名单样例。ip 用 CIDR，url 用 host + pathPrefix；scope 表示生效范围（* 为全局，site:<站点名> 为单站）；expiresAt 为 RFC3339 过期时间，过期条目由更新器剔除。",
+  "ips": [
+    {"cidr": "1.2.3.0/24", "note": "垃圾注册段", "scope": "*", "expiresAt": "2027-01-31T00:00:00Z"},
+    {"cidr": "45.155.205.0/24", "note": "代理池出口", "scope": "*", "expiresAt": "2027-03-31T00:00:00Z"},
+    {"cidr": "2001:db8:dead::/48", "note": "扫描器常驻段", "scope": "site:shop", "expiresAt": "2027-06-30T00:00:00Z"}
+  ],
+  "urls": [
+    {"host": "evil.example.com", "pathPrefix": "/login", "note": "钓鱼登录页", "scope": "*", "expiresAt": "2027-01-31T00:00:00Z"},
+    {"host": "bad-phish.test", "pathPrefix": "/", "note": "整站仿冒", "scope": "site:shop", "expiresAt": "2027-02-28T00:00:00Z"},
+    {"host": "cdn.evil.example.com", "pathPrefix": "/payload/", "note": "恶意载荷分发", "scope": "*", "expiresAt": "2027-04-30T00:00:00Z"}
+  ],
+  "samples": {
+    "ip_positive": {"ip": "1.2.3.4", "expect": "deny"},
+    "ip_negative": {"ip": "8.8.8.8", "expect": "pass"},
+    "url_positive": {"url": "https://evil.example.com/login?next=/", "expect": "deny"},
+    "url_negative": {"url": "https://www.example.com/product/42", "expect": "pass"}
+  }
+}

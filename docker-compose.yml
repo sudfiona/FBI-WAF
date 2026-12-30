@@ -1,0 +1,27 @@
+services:
+  fbiwaf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fbiwaf:latest
+    container_name: fbiwaf-unified
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+      - "443:8443"
+      - "127.0.0.1:9443:9443"
+    environment:
+      - TZ=Asia/Shanghai
+      - FBIWAF_DATA_DIR=/var/lib/fbiwaf
+    volumes:
+      - ./deploy/config.json:/etc/fbiwaf/config.json:ro
+      - fbiwaf_data:/var/lib/fbiwaf
+      - fbiwaf_logs:/var/log/fbiwaf
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  fbiwaf_data:
+  fbiwaf_logs:

@@ -1,0 +1,6 @@
+{"name":"pos-oa-bsh","desc":"泛微 e-cology BshServlet 未授权 RCE 入口","method":"GET","path":"/weaver/bsh.servlet.BshServlet","headers":{"User-Agent":"Mozilla/5.0"},"expect":"deny","expect_rule":"900201"}
+{"name":"pos-geoserver-console","desc":"GeoServer 默认口令后台裸露（内核规则未覆盖，验证订阅包独占命中）","method":"GET","path":"/geoserver/web/","headers":{"User-Agent":"Mozilla/5.0"},"expect":"deny","expect_rule":"900202"}
+{"name":"pos-fastjson-autotype","desc":"Fastjson @type 指向 java.lang","method":"POST","path":"/api/parse","ctype":"application/json","body":"{\"@type\":\"java.lang.AutoCloseable\",\"value\":1}","headers":{"User-Agent":"Mozilla/5.0"},"expect":"deny","expect_rule":"900203"}
+{"name":"neg-product-list","desc":"正常商品分页查询","method":"GET","path":"/api/v1/products?page=2&size=20","headers":{"User-Agent":"Mozilla/5.0"},"expect":"pass"}
+{"name":"neg-login-json","desc":"正常账号密码登录","method":"POST","path":"/api/login","ctype":"application/json","body":"{\"username\":\"alice\",\"password\":\"CorrectHorse1!\"}","headers":{"User-Agent":"Mozilla/5.0"},"expect":"pass"}
+{"name":"neg-static-js","desc":"正常前端静态资源","method":"GET","path":"/static/js/app.js?v=1.2.3","headers":{"User-Agent":"Mozilla/5.0"},"expect":"pass"}

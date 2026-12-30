@@ -1,0 +1,56 @@
+{
+  "version": "2026.12.14-1",
+  "generatedAt": "2026-12-14T14:45:00Z",
+  "channel": "stable",
+  "items": [
+    {
+      "id": "rules-90-attack",
+      "kind": "rules",
+      "url": "packages/rules-90-attack.conf",
+      "sha256": "dbc017569fb4d9044b51dc77ac8ea2f324a7294b73d2e171454951121fe643b6",
+      "size": 2140
+    },
+    {
+      "id": "rules-91-cve",
+      "kind": "rules",
+      "url": "packages/rules-91-cve.conf",
+      "sha256": "e333a751d3a29591b5c81727250b59967e4ba612a0261f54183670e110ebd588",
+      "size": 2646
+    },
+    {
+      "id": "rules-92-upload-deser",
+      "kind": "rules",
+      "url": "packages/rules-92-upload-deser.conf",
+      "sha256": "df5887ff21dfce52dafa5528cf3f178d872a829816615c1c51fc341f4e17b3f2",
+      "size": 2028
+    },
+    {
+      "id": "rules-93-outbound",
+      "kind": "rules",
+      "url": "packages/rules-93-outbound.conf",
+      "sha256": "b95f3328b698a4ff22a48b224fdac0e224c581a15f949b685bbdfdcbced16e29",
+      "size": 1749
+    },
+    {
+      "id": "semantic-90-danger",
+      "kind": "semantic",
+      "url": "packages/semantic-90-danger.json",
+      "sha256": "638468c7d2fe005c4522672fb19a559ae705a286d70476b4325476af98f118e4",
+      "size": 3052
+    },
+    {
+      "id": "challenge-90-bank",
+      "kind": "challenge",
+      "url": "packages/challenge-90-bank.json",
+      "sha256": "3af60891ef7c5eac77d8c4ef41178b38d1952c5eee6a316cd59c610c57e3eade",
+      "size": 2000
+    },
+    {
+      "id": "blacklist-90-sample",
+      "kind": "blacklist",
+      "url": "packages/blacklist-90-sample.json",
+      "sha256": "360a21d6e6fed2cb4fb1ec96e94f8931d3d8bde4fb92e6030c3ff5daf70cdfbe",
+      "size": 1381
+    }
+  ]
+}

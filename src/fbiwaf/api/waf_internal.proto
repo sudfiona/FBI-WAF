@@ -1,0 +1,198 @@
+syntax = "proto3";
+package waf.internal;
+option go_package = "fbiwaf/internal/pb;wafpb";
+
+enum RiskLevel {
+  RISK_UNSPECIFIED = 0;
+  RISK_INFO = 1;
+  RISK_LOW = 2;
+  RISK_MEDIUM = 3;
+  RISK_HIGH = 4;
+  RISK_CRITICAL = 5;
+}
+enum Verdict {
+  VERDICT_UNSPECIFIED = 0;
+  VERDICT_ALLOW = 1;
+  VERDICT_OBSERVE = 2;
+  VERDICT_BLOCK = 3;
+}
+enum ModuleSource {
+  MODULE_UNSPECIFIED = 0;
+  MODULE_GATEWAY = 1;
+  MODULE_RULE_ENGINE = 2;
+  MODULE_SEMANTIC_ENGINE = 3;
+  MODULE_CMS_HARDEN = 4;
+  MODULE_BOT_CC = 5;
+  MODULE_RASP = 6;
+  MODULE_HIPS = 7;
+  MODULE_RESPONSE_SCAN = 8;
+}
+message Evidence {
+  ModuleSource source = 1;
+  string attack_type = 2;
+  double confidence = 3;
+  string payload_snippet = 4;
+  string reason = 5;
+  map<string, string> extra = 6;
+  string position = 7;
+}
+message HTTPContext {
+  string trace_id = 1;
+  string site_id = 2;
+  string client_ip = 3;
+  string client_port = 4;
+  string method = 5;
+  string uri = 6;
+  string raw_path = 7;
+  map<string, string> headers = 8;
+  bytes raw_body = 9;
+  map<string, string> decoded_params = 10;
+  map<string, string> cookies = 11;
+  bool is_mirror_traffic = 12;
+  bool is_https = 13;
+  string user_agent = 14;
+  SessionContext session = 15;
+  SitePolicySnapshot policy = 16;
+  // True when raw_body contains only a prefix; unsuitable for exact feedback allow rules.
+  bool body_truncated = 17;
+}
+message SessionContext {
+  string session_id = 1;
+  string fingerprint = 2;
+  int64 request_count_window = 3;
+  int64 last_seen_ts = 4;
+  bool known_good_bot = 5;
+}
+message SitePolicySnapshot {
+  bool enable_semantic = 1;
+  bool enable_rule_engine = 2;
+  bool enable_cms_harden = 3;
+  bool enable_bot_cc = 4;
+  bool enable_response_detect = 5;
+  bool enable_rasp = 6;
+  bool enable_hips = 7;
+  string semantic_mode = 8;
+  repeated string global_whitelist_ip = 9;
+  repeated string site_whitelist_path = 10;
+  double block_threshold = 11;
+  double observe_threshold = 12;
+  double single_block_cut = 13;
+  int64 auto_ban_ttl_sec = 14;
+  bool observe_only = 15;
+  map<int32, double> module_weight_map = 16;
+  bool observe_low_confidence_rules = 17;
+  double low_confidence_cut = 18;
+  string version = 19;
+  string site_id = 20;
+  repeated ParameterWhitelistEntry parameter_whitelist = 21;
+  string decision_profile = 22;
+  int64 admin_max_ban_ttl_sec = 23;
+  // 1 explicitly supports normalized-v1 policy and result semantics.
+  uint32 schema_version = 24;
+}
+message ParameterWhitelistEntry {
+  string path = 1;
+  string method = 2;
+  map<string, string> parameters = 3;
+}
+message ModuleDetectResult {
+  string trace_id = 1;
+  ModuleSource source = 2;
+  Verdict verdict = 3;
+  RiskLevel risk_level = 4;
+  double confidence = 5;
+  repeated Evidence evidences = 6;
+  // Empty is legacy/unknown, never a successful zero-score execution.
+  string status = 7;
+  double score = 8;
+  bool critical_confirmed = 9;
+  bool conflict = 10;
+  repeated string diagnostics = 11;
+}
+message FinalVerdict {
+  string trace_id = 1;
+  string site_id = 2;
+  Verdict verdict = 3;
+  RiskLevel risk_level = 4;
+  repeated Evidence evidences = 5;
+  string block_reason = 6;
+  int64 block_ttl_sec = 7;
+  double score = 8;
+  repeated string diagnostics = 9;
+  repeated ModuleDetectResult module_outputs = 10;
+  double raw_score = 11;
+  repeated ModuleSource executed_modules = 12;
+  map<int32, double> effective_weights = 13;
+  double executed_weight = 14;
+  map<int32, string> module_statuses = 15;
+  bool capability_insufficient = 16;
+  bool conflict_pending_review = 17;
+  double confidence = 18;
+}
+message RASPEvent {
+  string trace_id = 1;
+  string site_id = 2;
+  string app_pid = 3;
+  string runtime = 4;
+  string hook_type = 5;
+  string statement = 6;
+  string stack_trace = 7;
+  string client_ip = 8;
+  RiskLevel risk_level = 9;
+  bool action_blocked = 10;
+  bool is_mirror_traffic = 11;
+  string event_id = 12;
+  int64 occurred_at = 13;
+  string probe_id = 14;
+}
+message HIPSEvent {
+  string trace_id = 1;
+  string site_id = 2;
+  string pid = 3;
+  string process_name = 4;
+  string event_type = 5;
+  string path = 6;
+  RiskLevel risk_level = 7;
+  string client_ip = 8;
+  bool is_mirror_traffic = 9;
+  string event_id = 10;
+  int64 occurred_at = 11;
+  string probe_id = 12;
+}
+message HTTPResponseContext {
+  string trace_id = 1;
+  string site_id = 2;
+  int32 status_code = 3;
+  map<string, string> headers = 4;
+  bytes body = 5;
+  bool enable_mask_sensitive = 6;
+}
+message ResponseScanResult {
+  string trace_id = 1;
+  Verdict verdict = 2;
+  repeated Evidence evidences = 3;
+  bytes masked_body = 4;
+}
+message ReportAck { bool ok = 1; string msg = 2; string event_id = 3; }
+message GetSitePolicyReq {
+  string site_id = 1;
+  // 0 is the legacy contract; 1 supports normalized-v1 without field loss.
+  uint32 supported_schema_version = 2;
+}
+message WatchPolicyReq {
+  string node_id = 1;
+  // Empty keeps legacy behavior: watch the site bound to the mTLS certificate.
+  // A nonempty site must match that certificate; node_id grants no authority.
+  string site_id = 2;
+  uint32 supported_schema_version = 3;
+}
+service WafSchedulerService { rpc DetectHTTP(HTTPContext) returns (FinalVerdict); }
+service SemanticEngineService { rpc Predict(HTTPContext) returns (ModuleDetectResult); }
+service RuleEngineService { rpc MatchRules(HTTPContext) returns (ModuleDetectResult); }
+service RaspReportService { rpc SendRASPEvent(RASPEvent) returns (ReportAck); }
+service HIPSReportService { rpc SendHIPSEvent(HIPSEvent) returns (ReportAck); }
+service ResponseScanService { rpc ScanResponse(HTTPResponseContext) returns (ResponseScanResult); }
+service PolicySyncService {
+  rpc GetSitePolicy(GetSitePolicyReq) returns (SitePolicySnapshot);
+  rpc WatchPolicyChange(WatchPolicyReq) returns (stream SitePolicySnapshot);
+}
